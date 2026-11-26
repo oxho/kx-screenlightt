@@ -1,0 +1,38 @@
+name: K-x Screenlight Windows installer
+
+on:
+  push:
+    branches: [main, codex/kx-screenlight]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        working-directory: 屏光 构建
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: 屏光 构建
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Hash installer
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem dist/KxScreenlight-*-Setup.exe)
+          if ($installer.Count -ne 1) { throw 'Expected one Setup.exe' }
+          $hash = (Get-FileHash -Algorithm SHA256 $installer[0].FullName).Hash.ToLowerInvariant()
+          "$hash  $($installer[0].Name)" | Set-Content dist/SHA256.txt -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KxScreenlight-Windows-x64
+          if-no-files-found: error
+          path: |
+            屏光 构建/dist/KxScreenlight-*-Setup.exe
+            屏光 构建/dist/SHA256.txt
