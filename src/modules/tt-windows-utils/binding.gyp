@@ -41,14 +41,14 @@
       "target_name": "windows_media_status",
       "cflags!": [ ],
       "cflags_cc!": [ ],
-      "cflags_cc": [ "-std=c++17" ],
+      "cflags_cc": [ "-std=c++20" ],
       "conditions": [
         ["OS=='win'", {
       	  "sources": [ "windows_media_status.cc" ]
       	}],
       ],
       'msvs_settings': {
-        'VCCLCompilerTool': { "ExceptionHandling": 1, 'AdditionalOptions': [ '/std:c++17', '/utf-8' ] }
+        'VCCLCompilerTool': { "ExceptionHandling": 1, 'AdditionalOptions': [ '/std:c++20', '/utf-8' ] }
       },
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")"
@@ -59,14 +59,14 @@
       "target_name": "windows_app_startup",
       "cflags!": [ ],
       "cflags_cc!": [ ],
-      "cflags_cc": [ "-std=c++17" ],
+      "cflags_cc": [ "-std=c++20" ],
       "conditions": [
         ["OS=='win'", {
       	  "sources": [ "windows_app_startup.cc" ]
       	}],
       ],
       'msvs_settings': {
-        'VCCLCompilerTool': { "ExceptionHandling": 1, 'AdditionalOptions': [ '/std:c++17', '/utf-8' ] }
+        'VCCLCompilerTool': { "ExceptionHandling": 1, 'AdditionalOptions': [ '/std:c++20', '/utf-8' ] }
       },
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")"
