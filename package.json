@@ -43,7 +43,6 @@
     "suncalc": "^1.9.0",
     "tt-windows-utils": "file:src/modules/tt-windows-utils",
     "win32-displayconfig": "file:src/modules/win32-displayconfig",
-    "windows-accent-colors": "^1.0.1",
     "windows-hdr": "file:src/modules/windows-hdr",
     "wmi-bridge": "file:src/modules/wmi-bridge",
     "wmi-client": "^0.5.0"
@@ -87,7 +86,6 @@
       "!node_modules/global-mouse-events/node_modules",
       "!node_modules/electron-acrylic-window/node_modules",
       "!node_modules/tt-windows-utils/node_modules",
-      "!node_modules/windows-accent-colors/node_modules",
       "!node_modules/**/node-gyp/*",
       "!node_modules/**/*.ipdb",
       "!node_modules/**/*.pdb",

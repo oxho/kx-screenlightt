@@ -69,7 +69,6 @@ const refreshCtx = new VerticalRefreshRateContext();
 
 const {WindowUtils, MediaStatus, PowerEvents, AppStartup} = require("tt-windows-utils")
 const setWindowPos = () => { }
-const AccentColors = require("windows-accent-colors")
 const Acrylic = require("acrylic")
 
 const ActiveWindow = require('@paymoapp/active-window').default;
@@ -1686,33 +1685,24 @@ function getTrayIconPath() {
 }
 
 function getAccentColors() {
-  const detectedAccent = "596ce2"
-  const colors = AccentColors.getAccentColors()
-  const accent = Color("#" + detectedAccent, "hex")
-  const matchLumi = (color, level) => {
-    let adjusted = color.hsl()
-    adjusted.color[2] = (level * 100)
-    return adjusted
+  const accent = Color("#596ce2").hsl()
+  const hex = lightness => accent.lightness(lightness).hex()
+  const shade = lightness => ({ hex: hex(lightness) })
+  return {
+    accent: { hex: accent.hex() },
+    lighter: hex(85),
+    light: hex(52),
+    medium: hex(48),
+    mediumDark: hex(33),
+    dark: hex(27.5),
+    transparent: accent.lightness(27.5).rgb().string(),
+    accentDark1: shade(46),
+    accentDark2: shade(34),
+    accentDark3: shade(23),
+    accentLight1: shade(68),
+    accentLight2: shade(78),
+    accentLight3: shade(89)
   }
-  let adjustedAccent = accent
-  if (accent.hsl().color[2] > 60) adjustedAccent = matchLumi(accent, 0.6);
-  if (accent.hsl().color[2] < 40) adjustedAccent = matchLumi(accent, 0.4);
-
-  // Start w/ old format
-  let outColors = {
-    accent: adjustedAccent.hex(),
-    lighter: matchLumi(accent, 0.85).hex(),
-    light: matchLumi(accent, 0.52).hex(),
-    medium: matchLumi(accent, 0.48).hex(),
-    mediumDark: matchLumi(accent, 0.33).desaturate(0.1).hex(),
-    dark: matchLumi(accent, 0.275).desaturate(0.1).hex(),
-    transparent: matchLumi(accent, 0.275).desaturate(0.1).rgb().string(),
-  }
-
-  // Merge in new format
-  outColors = Object.assign({}, colors, outColors)
-
-  return outColors
 }
 
 function tryVibrancy(window, value = null) {
